@@ -102,20 +102,26 @@ button:disabled { color: #737373; cursor: default; }
 @media (hover: hover) {
   button:enabled:not([aria-pressed=true]):hover { background: #eee; }
 }
-@media (max-width: 870px) {
+@media (max-width: 1040px) {
+  .views button { padding: 0 11px; }
   .tools { bottom: calc(var(--bottom) + 68px); flex-direction: column; }
   #reset { margin: 9px 0 0; }
   #reset::before { left: auto; top: -5px; width: 20px; height: 1px; }
 }
-@media (max-width: 540px) {
+@media (max-width: 630px) {
   header { gap: 8px; min-height: 44px; }
   .mark { width: 29px; }
   h1 { font-size: 20px; }
   button { font-size: 13px; height: 44px; }
   #landscape { gap: 8px; padding: 0 10px; height: 44px; }
-  .views { width: min(384px, 100% - 2 * var(--gap)); box-sizing: border-box; }
+  .views { width: calc(100% - 2 * var(--gap)); box-sizing: border-box; }
   .views button { padding: 0; flex: 1 0 auto; }
   .tools button { width: 44px; }
+}
+@media (max-width: 500px) {
+  .views { flex-wrap: wrap; }
+  .views button { flex-basis: 23%; }
+  .tools { bottom: calc(var(--bottom) + 112px); }
 }
 @media (max-width: 365px) {
   :root { --gap: 10px; }
@@ -127,6 +133,11 @@ button:disabled { color: #737373; cursor: default; }
   .mark { width: 28px; }
   h1 { font-size: 20px; }
   .tools { bottom: calc(var(--bottom) + 58px); }
+  @media (max-width: 500px) {
+    .tools { bottom: calc(var(--bottom) + 96px); flex-direction: row; }
+    #reset { margin: 0 0 0 9px; }
+    #reset::before { left: -5px; top: auto; width: 1px; height: 20px; }
+  }
   .views { bottom: var(--bottom); }
   button, #landscape, .tools button { height: 36px; }
   main::before { background: linear-gradient(#f4f3f1f5, transparent 25%); }

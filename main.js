@@ -75,9 +75,11 @@ async function start() {
   floor.receiveShadow = true;
   scene.add(floor);
 
+  // The Pages build versions the module and models together. Offline URLs are embedded.
+  const release = new URL(import.meta.url).search;
   const loader = new GLTFLoader();
   async function loadModel(url) {
-    const model = (await loader.loadAsync(url)).scene;
+    const model = (await loader.loadAsync(url.startsWith('data:') ? url : url + release)).scene;
     if (!model.children.length) throw new Error('Empty model');
     model.traverse(child => {
       if (!child.isMesh) return;
