@@ -164,7 +164,7 @@ async function start() {
   function selectView(name) {
     if (name === 'fields' && site && !site.visible) setLandscape(true);
     view = views[name];
-    document.querySelector('#original').href = ['entrance', 'upstairs'].includes(name) ? '../?view=' + name : '../';
+    document.querySelector('#original').search = ['entrance', 'upstairs'].includes(name) ? '?view=' + name : '';
     for (const button of presets) button.setAttribute('aria-pressed', String(button.dataset.view === name));
     camera.position.set(...view.eye);
     controls.target.set(...view.target);
