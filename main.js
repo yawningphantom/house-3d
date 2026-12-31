@@ -10,6 +10,7 @@ const presets = document.querySelectorAll('[data-view]');
 
 // Minimum horizontal and vertical half-frame tangents keep each subject in frame on rotation.
 const views = {
+  entrance: { eye: [7.35, 2.28, -3.24], target: [0.74, 1.57, -4.21], frame: [0.49, 0.40] },
   overview: { eye: [20, 23, 43], target: [-2.1, 1.45, 2.6], frame: [0.37, 0.30] },
   gate: { eye: [2, 5.2, 28], target: [4.2, 2.9, 13], frame: [0.38, 0.39] },
   terrace: { eye: [-9, 10, 12], target: [-1.4, 4.9, -3], frame: [0.54, 0.38] },
@@ -182,7 +183,7 @@ async function start() {
   window.addEventListener('resize', resize);
   resize();
   setLandscape(Boolean(site));
-  reset();
+  selectView(new URLSearchParams(location.search).get('view') === 'entrance' ? 'entrance' : 'overview');
   status.textContent = '';
   main.classList.add('ready');
 }
